@@ -38,7 +38,7 @@ a{color:inherit}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:10}
 .skip:focus{left:8px}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:18px 0}
 .brand{font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none;letter-spacing:-.01em}
 .top nav{display:flex;gap:20px;font-size:15px}
 .top nav a{text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:2px solid transparent}
@@ -166,6 +166,8 @@ section.s{padding:clamp(44px,7vw,84px) 0 0}
 footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--ink-2)}
 footer .wrap{display:grid;gap:8px}
 footer b{color:var(--ink)}
+footer a{color:var(--ink);font-weight:600}
+nav a.gh{font-weight:600;border-bottom:2px solid currentColor}
 
 @media (max-width:820px){
   .out{grid-template-columns:1fr}
@@ -180,7 +182,7 @@ footer b{color:var(--ink)}
 }
 @media (max-width:520px){
   body{font-size:16px}
-  .top nav{gap:14px;font-size:14px}
+  .top nav{gap:4px 14px;font-size:14px;flex-wrap:wrap}
   .mrow{grid-template-columns:minmax(0,118px) 1fr 48px;font-size:14px}
   .erow{grid-template-columns:118px 1fr 56px;font-size:15px}
 }
@@ -198,6 +200,7 @@ footer b{color:var(--ink)}
       <a href="#hasil">Hasil</a>
       <a href="#metode">Metode</a>
       <a href="#batasan">Batasan</a>
+      <a href="https://github.com/Raysinaga12/deteksi-ujaran-kebencian" target="_blank" rel="noopener" class="gh">Kode di GitHub</a>
     </nav>
   </header>
 
@@ -379,7 +382,7 @@ footer b{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <p><b>Ray Sinaga</b>, Ilmu Komputer, Universitas HKBP Nommensen Pematangsiantar. Tugas besar machine learning (NLP).</p>
+    <p><b>Ray Sinaga</b>, Ilmu Komputer, Universitas HKBP Nommensen Pematangsiantar. Tugas besar machine learning (NLP). Kode dan notebook: <a href="https://github.com/Raysinaga12/deteksi-ujaran-kebencian" target="_blank" rel="noopener">github.com/Raysinaga12/deteksi-ujaran-kebencian</a>.</p>
     <p>Dataset: Ibrohim, M. O., &amp; Budi, I. (2019). Multi-label Hate Speech and Abusive Language Detection in Indonesian Twitter. <i>Proceedings of the Third Workshop on Abusive Language Online (ALW3)</i>, 46-57. Lisensi CC BY-NC-SA 4.0.</p>
   </div>
 </footer>
