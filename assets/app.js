@@ -4,10 +4,10 @@
   var engine = new window.TweetEngine(M);
 
   var CAT = {
-    'Bersih': { color: '#64748B', sub: 'Tidak ada tanda ujaran kebencian maupun bahasa kasar.' },
-    'Kasar saja': { color: '#C2410C', sub: 'Ada bahasa kasar, tetapi tidak terdeteksi sebagai ujaran kebencian.' },
-    'Kebencian saja': { color: '#6D28D9', sub: 'Terdeteksi ujaran kebencian tanpa kata kasar yang menonjol.' },
-    'Kebencian dan kasar': { color: '#9F1239', sub: 'Terdeteksi ujaran kebencian dan bahasa kasar sekaligus.' }
+    'Bersih': { color: '#9DB8AB', sub: 'Tidak ada tanda ujaran kebencian maupun bahasa kasar.' },
+    'Kasar saja': { color: '#FBBF24', sub: 'Ada bahasa kasar, tetapi tidak terdeteksi sebagai ujaran kebencian.' },
+    'Kebencian saja': { color: '#C4B5FD', sub: 'Terdeteksi ujaran kebencian tanpa kata kasar yang menonjol.' },
+    'Kebencian dan kasar': { color: '#FB7185', sub: 'Terdeteksi ujaran kebencian dan bahasa kasar sekaligus.' }
   };
   var KAT_ORDER = ['Bersih', 'Kasar saja', 'Kebencian saja', 'Kebencian dan kasar'];
 
@@ -61,7 +61,7 @@
     KAT_ORDER.forEach(function (k) { barRow($('d-kat'), k, CAT[k].color, dk[k], mx, num(dk[k])); });
 
     $('d-hs-sub').textContent = 'Dari ' + num(D.total) + ' tweet berlabel kebencian. Satu tweet boleh punya beberapa jenis.';
-    var box = $('d-hs'), c = '#6D28D9';
+    var box = $('d-hs'), c = '#C4B5FD';
     function group(title, items) {
       box.appendChild(el('div', 'gh', title));
       var m = Math.max.apply(null, items.map(function (x) { return x[1]; }));
@@ -106,7 +106,7 @@
   /* ---------------------------------------------------------------- matriks konfusi (jumlah) */
   function renderCM(key, target, hue) {
     var c = R.confusion[key], box = $(target), L = ['Tidak', 'Ya'];
-    box.style.gridTemplateColumns = '64px 1fr 1fr';
+    box.style.gridTemplateColumns = '88px 1fr 1fr';
     box.appendChild(el('div', 'h', ''));
     L.forEach(function (l) { box.appendChild(el('div', 'h', 'Tebakan ' + l)); });
     L.forEach(function (rl, i) {
@@ -114,14 +114,14 @@
       L.forEach(function (cl, j) {
         var v = c.norm[i][j], cell = el('div', null, num(c.counts[i][j]));
         cell.appendChild(el('small', null, pct(v, 0)));
-        cell.style.background = 'rgba(' + hue + ',' + (0.07 + v * 0.93).toFixed(3) + ')';
-        cell.style.color = v > 0.42 ? '#fff' : '#141B2D';
+        cell.style.background = 'rgba(' + hue + ',' + (0.06 + v * 0.94).toFixed(3) + ')';
+        cell.style.color = v > 0.45 ? '#04120D' : '#E9F7EF';
         box.appendChild(cell);
       });
     });
   }
-  renderCM('ujaran', 'cm-u', '109,40,217');
-  renderCM('kasar', 'cm-k', '194,65,12');
+  renderCM('ujaran', 'cm-u', '196,181,253');
+  renderCM('kasar', 'cm-k', '251,191,36');
   function errText(id, e, noun) {
     var f = $(id); f.textContent = '';
     f.appendChild(document.createTextNode('Dari ' + num(e.total) + ' tweet uji, ' + num(e.salah) + ' salah ditebak: '));
@@ -140,10 +140,10 @@
       var l = el('div', 'l'); list.forEach(function (w) { l.appendChild(el('span', 'tok', engine.maskPhrase(w))); });
       c.appendChild(h); c.appendChild(l); box.appendChild(c);
     }
-    group('Ujaran kebencian: Ya', '#6D28D9', R.top_words.ujaran.Ya);
-    group('Ujaran kebencian: Tidak', '#64748B', R.top_words.ujaran.Tidak);
-    group('Bahasa kasar: Ya', '#C2410C', R.top_words.kasar.Ya);
-    group('Bahasa kasar: Tidak', '#64748B', R.top_words.kasar.Tidak);
+    group('Ujaran kebencian: Ya', '#C4B5FD', R.top_words.ujaran.Ya);
+    group('Ujaran kebencian: Tidak', '#9DB8AB', R.top_words.ujaran.Tidak);
+    group('Bahasa kasar: Ya', '#FBBF24', R.top_words.kasar.Ya);
+    group('Bahasa kasar: Tidak', '#9DB8AB', R.top_words.kasar.Tidak);
   })();
 
   /* ---------------------------------------------------------------- contoh praproses */
@@ -164,7 +164,7 @@
 
   function answerBlock(res, color, label) {
     var wrap = document.createDocumentFragment();
-    var a = el('div', 'ans', res.label); a.style.color = res.label === 'Ya' ? color : '#64748B';
+    var a = el('div', 'ans', res.label); a.style.color = res.label === 'Ya' ? color : '#8FB0A0';
     a.appendChild(el('small', null, 'Skor ' + pct(res.pYa, 0) + ': seberapa yakin model bahwa jawabannya Ya'));
     var m = el('div', 'meter'), mt = el('div', 'mt'), b = el('b'); b.style.width = (res.pYa * 100).toFixed(1) + '%'; b.style.background = color;
     mt.appendChild(b); mt.appendChild(el('i'));
@@ -189,8 +189,8 @@
     var u = r.tasks.ujaran, k = r.tasks.kasar;
     var cat = u.label === 'Ya' ? (k.label === 'Ya' ? 'Kebencian dan kasar' : 'Kebencian saja') : (k.label === 'Ya' ? 'Kasar saja' : 'Bersih');
     oCat.textContent = cat; oCat.style.color = CAT[cat].color; oSub.textContent = CAT[cat].sub;
-    oU.replaceChildren(answerBlock(u, '#6D28D9', 'Ujaran kebencian'));
-    oK.replaceChildren(answerBlock(k, '#C2410C', 'Bahasa kasar'));
+    oU.replaceChildren(answerBlock(u, '#C4B5FD', 'Ujaran kebencian'));
+    oK.replaceChildren(answerBlock(k, '#FBBF24', 'Bahasa kasar'));
 
     var kw = [];
     u.top.concat(k.top).forEach(function (c) { if (kw.indexOf(c.term) < 0) kw.push(c.term); });
