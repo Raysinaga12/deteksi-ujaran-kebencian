@@ -279,9 +279,9 @@ footer .wrap{padding-top:6px}
 /* ===== Latar animasi halus ===== */
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .bg i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
-.bg i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:#065F46;opacity:.26;animation:fl1 40s ease-in-out infinite alternate}
-.bg i:nth-child(2){width:36vmax;height:36vmax;right:-14vmax;top:20vh;background:#064E3B;opacity:.18;animation:fl2 52s ease-in-out infinite alternate}
-.bg i:nth-child(3){width:44vmax;height:44vmax;left:18vw;bottom:-24vmax;background:#022C22;opacity:.30;animation:fl3 60s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:#065F46;opacity:.36;animation:fl1 40s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:36vmax;height:36vmax;right:-14vmax;top:20vh;background:#064E3B;opacity:.28;animation:fl2 52s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:44vmax;height:44vmax;left:18vw;bottom:-24vmax;background:#047857;opacity:.22;animation:fl3 60s ease-in-out infinite alternate}
 .bg::after{content:"";position:absolute;inset:-28px;background-image:radial-gradient(rgba(167,243,208,.12) 1px,transparent 1.3px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 28%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 80% 70% at 50% 28%,#000 0%,transparent 78%);animation:dots 90s linear infinite}
 @keyframes fl1{to{transform:translate(14vw,10vh) scale(1.12)}}
 @keyframes fl2{to{transform:translate(-12vw,-8vh) scale(1.18)}}
@@ -307,21 +307,27 @@ footer .wrap{padding-top:6px}
 .btn-line:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
 .cta-by{margin-top:26px;font-size:14px;color:#9CC5B2}
 
-footer{margin-top:clamp(40px,6vw,72px);padding:clamp(40px,6vw,64px) 0 28px;background:linear-gradient(180deg,rgba(0,0,0,0) 0,#020C08 30%,#000 100%)}
+footer{margin-top:clamp(40px,6vw,72px);padding:clamp(40px,6vw,64px) 0 76px;background:linear-gradient(180deg,#0B4A33 0,#073323 45%,#052418 100%)}
 footer .wrap{display:block}
 .fgrid{display:grid;grid-template-columns:1.3fr .8fr 1fr 1.2fr;gap:clamp(24px,4vw,56px)}
-.fcol{display:flex;flex-direction:column;gap:8px;font-size:15px;color:#B7D3C5;min-width:0}
-.fcol h3{font-size:15px;font-weight:700;color:#6EE7B7;margin-bottom:6px}
+.fcol{display:flex;flex-direction:column;gap:8px;font-size:15px;color:#C9E3D5;min-width:0}
+.fcol h3{font-size:15px;font-weight:700;color:#86EFC4;margin-bottom:6px}
 .fcol p{margin:0}
 .fcol a{color:#E5F6EC;font-weight:500;text-decoration:none;width:fit-content}
 .fcol a:hover{color:#6EE7B7}
 .fabout .brand{font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}
 .fabout p{max-width:32ch;line-height:1.55}
-footer .src{margin-top:36px;padding-top:22px;border-top:1px solid #12301F;font-size:13px;line-height:1.6;color:#7FA290;max-width:90ch}
-.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:18px;font-size:13px;color:#6F9483;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+footer .src{margin-top:36px;padding-top:22px;border-top:1px solid #2A7156;font-size:13px;line-height:1.6;color:#A9CDBB;max-width:90ch}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:18px;font-size:13px;color:#8FB9A5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fabout{grid-column:1/-1}}
 @media (max-width:480px){.fgrid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.bg i,.bg::after,.cta::before{animation:none}.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.calm .bg i,.calm .bg::after,.calm .cta::before{animation:none}
+.bg canvas{position:absolute;inset:0;width:100%;height:100%}
+.animtoggle{position:fixed;right:16px;bottom:16px;z-index:30;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:600;color:#D6F5E6;background:rgba(4,24,16,.82);border:1px solid #1F5C46;border-radius:999px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .15s,background .15s}
+.animtoggle:hover{border-color:#34D399;background:rgba(6,40,27,.92)}
+.animtoggle i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}
+.animtoggle[aria-pressed="false"] i{background:#4B6B5D;box-shadow:none}
 
 /* label baris matriks konfusi */
 .cm .r{display:block;text-align:right;line-height:1.25;padding:0 8px 0 0;white-space:normal}
@@ -350,7 +356,7 @@ footer .src{margin-top:36px;padding-top:22px;border-top:1px solid #12301F;font-s
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><canvas id="bgc"></canvas></div>
 <a class="skip" href="#demo">Lompat ke demo</a>
 <div class="topbar"><div class="wrap">
   <header class="top">
