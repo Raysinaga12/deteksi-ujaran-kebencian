@@ -12,7 +12,7 @@
   /* Muncul perlahan saat terlihat (hanya jika JS dan gerakan diizinkan) */
   if (!reduce && 'IntersectionObserver' in window) {
     root.classList.add('js');
-    var targets = document.querySelectorAll('.s > h2, .s > .intro, .card, .steps li, .prep, .limit, .codebox, .strip');
+    var targets = document.querySelectorAll('.s > h2, .s > .intro, .card, .steps li, .prep, .limit, .codebox, .strip, .cta');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });

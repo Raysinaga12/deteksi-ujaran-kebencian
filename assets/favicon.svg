@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Deteksi Ujaran Kebencian">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12805A"/><stop offset="1" stop-color="#03150F"/></linearGradient>
+    <linearGradient id="bub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A7F3D0"/><stop offset="1" stop-color="#BEF264"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#6EE7B7" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M23 13h18a10 10 0 0 1 10 10v11a10 10 0 0 1-10 10H35l-9 8v-8h-3A10 10 0 0 1 13 34V23A10 10 0 0 1 23 13z" fill="url(#bub)"/>
+  <path d="M23.5 29l6 6 11-12.5" fill="none" stroke="#04200F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
