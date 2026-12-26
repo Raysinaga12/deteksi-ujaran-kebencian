@@ -94,17 +94,7 @@
   if (ctx) {
     size();
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (!anim) draw(12, 0); }, 150); });
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'animtoggle';
-    btn.innerHTML = '<i aria-hidden="true"></i><span></span>';
-    document.body.appendChild(btn);
-    var saved = null; try { saved = localStorage.getItem('anim-latar'); } catch (e) {}
-    var start = saved === 'off' ? false : saved === 'on' ? true : !reduce;
-    setAnim(start, btn);
-    btn.addEventListener('click', function () {
-      var next = !anim; setAnim(next, btn);
-      try { localStorage.setItem('anim-latar', next ? 'on' : 'off'); } catch (e) {}
-    });
+    setAnim(true, null);
   }
 
   /* ===== Potongan kode ===== */
