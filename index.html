@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
 <title>Deteksi Ujaran Kebencian dan Bahasa Kasar | Ray Sinaga</title>
 <meta name="description" content="Deteksi ujaran kebencian dan bahasa kasar pada tweet berbahasa Indonesia dengan NLP dan machine learning. Coba langsung di browser.">
 <meta name="color-scheme" content="dark">
@@ -196,12 +198,13 @@ nav a.gh{font-weight:600;border-bottom:2px solid currentColor}
   --grad-soft:linear-gradient(120deg,rgba(16,185,129,.16),rgba(163,230,53,.12));
   --glow:rgba(52,211,153,.35);
 }
-html{background:#000;color-scheme:dark}
-body{background:
+html{color-scheme:dark}
+html{background:
   radial-gradient(900px 520px at 12% -60px,rgba(52,211,153,.20),transparent 70%),
   radial-gradient(700px 420px at 100% 60px,rgba(163,230,53,.10),transparent 70%),
   linear-gradient(180deg,#0B4A33 0,#073323 380px,#041B13 900px,#020A07 1700px,#000 100%);
   background-repeat:no-repeat;background-color:#000}
+body{background:transparent}
 ::selection{background:#34D399;color:#031009}
 .skip{color:#031009}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(4,22,15,.72);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
@@ -274,6 +277,51 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
 footer b,footer a{color:#fff}
 footer .wrap{padding-top:6px}
 
+/* ===== Latar animasi halus ===== */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:#0E8A5F;opacity:.30;animation:fl1 40s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:36vmax;height:36vmax;right:-14vmax;top:20vh;background:#3F7A12;opacity:.20;animation:fl2 52s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:44vmax;height:44vmax;left:18vw;bottom:-24vmax;background:#047857;opacity:.26;animation:fl3 60s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:-28px;background-image:radial-gradient(rgba(167,243,208,.16) 1px,transparent 1.3px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 28%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 80% 70% at 50% 28%,#000 0%,transparent 78%);animation:dots 90s linear infinite}
+@keyframes fl1{to{transform:translate(14vw,10vh) scale(1.12)}}
+@keyframes fl2{to{transform:translate(-12vw,-8vh) scale(1.18)}}
+@keyframes fl3{to{transform:translate(10vw,-12vh) scale(1.1)}}
+@keyframes dots{to{transform:translate(28px,28px)}}
+.hero::before,.hero::after{display:none}
+.brand .logo{display:block;border-radius:8px;box-shadow:0 0 18px -4px var(--glow)}
+
+/* ===== Penutup (CTA) dan footer ===== */
+.cta{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:clamp(34px,6vw,68px) clamp(22px,5vw,64px);text-align:center;background:radial-gradient(130% 150% at 50% 0%,#11704D 0%,#07412C 42%,#031A12 100%);box-shadow:0 0 0 1px #1F5C46,0 40px 90px -44px rgba(0,0,0,.95),0 0 80px -40px var(--glow)}
+.cta::before{content:"";position:absolute;z-index:-1;left:50%;top:115%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 46px,rgba(167,243,208,.13) 47px 48px);animation:ripple 14s ease-in-out infinite alternate;-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 62%);mask-image:radial-gradient(circle,#000 0%,transparent 62%)}
+@keyframes ripple{to{transform:scale(1.14)}}
+.cta h2{max-width:20ch;margin-inline:auto}
+.cta h2::before{margin-inline:auto}
+.cta .closing{margin:18px auto 0;max-width:62ch;color:#C5DED1}
+.cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:10px;padding:13px 24px;transition:transform .15s,box-shadow .2s,background .2s,color .2s}
+.btn-light{background:#fff;color:#04301F}
+.btn-light:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(0,0,0,.8),0 0 30px -10px var(--glow)}
+.btn-line{color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn-line:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.cta-by{margin-top:26px;font-size:14px;color:#9CC5B2}
+
+footer{margin-top:clamp(40px,6vw,72px);padding:clamp(40px,6vw,64px) 0 28px;background:linear-gradient(180deg,rgba(0,0,0,0) 0,#020C08 30%,#000 100%)}
+footer .wrap{display:block}
+.fgrid{display:grid;grid-template-columns:1.3fr .8fr 1fr 1.2fr;gap:clamp(24px,4vw,56px)}
+.fcol{display:flex;flex-direction:column;gap:8px;font-size:15px;color:#B7D3C5;min-width:0}
+.fcol h3{font-size:15px;font-weight:700;color:#6EE7B7;margin-bottom:6px}
+.fcol p{margin:0}
+.fcol a{color:#E5F6EC;font-weight:500;text-decoration:none;width:fit-content}
+.fcol a:hover{color:#BEF264}
+.fabout .brand{font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}
+.fabout p{max-width:32ch;line-height:1.55}
+footer .src{margin-top:36px;padding-top:22px;border-top:1px solid #12301F;font-size:13px;line-height:1.6;color:#7FA290;max-width:90ch}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:18px;font-size:13px;color:#6F9483;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fabout{grid-column:1/-1}}
+@media (max-width:480px){.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bg i,.bg::after,.cta::before{animation:none}.btn:hover{transform:none}}
+
 /* label baris matriks konfusi */
 .cm .r{display:block;text-align:right;line-height:1.25;padding:0 8px 0 0;white-space:normal}
 .cm{max-width:420px}
@@ -301,10 +349,11 @@ footer .wrap{padding-top:6px}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#demo">Lompat ke demo</a>
 <div class="topbar"><div class="wrap">
   <header class="top">
-    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Deteksi Ujaran Kebencian</a>
+    <a class="brand" href="#"><img class="logo" src="assets/favicon.svg" width="28" height="28" alt="">Deteksi Ujaran Kebencian</a>
     <nav aria-label="Navigasi">
       <a href="#demo">Coba</a>
       <a href="#data">Data</a>
@@ -496,17 +545,45 @@ footer .wrap{padding-top:6px}
     </section>
 
     <section class="s" id="penutup" aria-labelledby="h-tutup">
-      <h2 id="h-tutup">Bantu manusia menyaring, jangan menghukum otomatis.</h2>
-      <p class="closing">Model ini belajar dari <span data-b="jumlah"></span> tweet. Ia meleset pada sekitar <span data-b="u_err"></span> tebakan ujaran kebencian dan <span data-b="k_err"></span> tebakan bahasa kasar. Cocok untuk memberi tanda pada tweet yang perlu ditinjau moderator. Tidak cocok untuk menghapus tweet atau menghukum seseorang tanpa tinjauan manusia.</p>
-      <a class="totop" href="#">Kembali ke atas</a>
+      <div class="cta">
+        <h2 id="h-tutup">Bantu manusia menyaring, jangan menghukum otomatis.</h2>
+        <p class="closing">Model ini belajar dari <span data-b="jumlah"></span> tweet. Ia meleset pada sekitar <span data-b="u_err"></span> tebakan ujaran kebencian dan <span data-b="k_err"></span> tebakan bahasa kasar. Cocok untuk memberi tanda pada tweet yang perlu ditinjau moderator. Tidak cocok untuk menghapus tweet atau menghukum seseorang tanpa tinjauan manusia.</p>
+        <div class="cta-btns">
+          <a class="btn btn-light" href="#">Kembali ke atas <span aria-hidden="true">&uarr;</span></a>
+          <a class="btn btn-line" href="#demo">Coba demo lagi</a>
+        </div>
+        <p class="cta-by">Ray Sinaga &middot; Ilmu Komputer &middot; Universitas HKBP Nommensen Pematangsiantar</p>
+      </div>
     </section>
   </main>
 </div>
 
 <footer>
   <div class="wrap">
-    <p><b>Ray Sinaga</b>, Ilmu Komputer, Universitas HKBP Nommensen Pematangsiantar. Tugas besar machine learning (NLP). Kode dan notebook: <a href="https://github.com/Raysinaga12/deteksi-ujaran-kebencian" target="_blank" rel="noopener">github.com/Raysinaga12/deteksi-ujaran-kebencian</a>.</p>
-    <p>Dataset: Ibrohim, M. O., &amp; Budi, I. (2019). Multi-label Hate Speech and Abusive Language Detection in Indonesian Twitter. <i>Proceedings of the Third Workshop on Abusive Language Online (ALW3)</i>, 46-57. Lisensi CC BY-NC-SA 4.0.</p>
+    <div class="fgrid">
+      <div class="fcol fabout">
+        <a class="brand" href="#"><img class="logo" src="assets/favicon.svg" width="28" height="28" alt="">Deteksi Ujaran Kebencian</a>
+        <p>Penelitian machine learning untuk mendeteksi ujaran kebencian dan bahasa kasar pada tweet berbahasa Indonesia.</p>
+      </div>
+      <nav class="fcol" aria-label="Jelajahi situs">
+        <h3>Jelajahi</h3>
+        <a href="#demo">Coba</a><a href="#data">Data</a><a href="#hasil">Hasil</a><a href="#metode">Metode</a><a href="#kode">Kode</a><a href="#batasan">Batasan</a>
+      </nav>
+      <div class="fcol">
+        <h3>Peneliti</h3>
+        <p>Ray Sinaga</p>
+        <p>Kelas 24IK1</p>
+        <p>Prodi Ilmu Komputer</p>
+        <a href="https://github.com/Raysinaga12/deteksi-ujaran-kebencian" target="_blank" rel="noopener">Kode di GitHub</a>
+      </div>
+      <div class="fcol">
+        <h3>Institusi</h3>
+        <p>Universitas HKBP Nommensen Pematangsiantar</p>
+        <p>Machine Learning (NLP) &middot; 2026</p>
+      </div>
+    </div>
+    <p class="src">Dataset: Ibrohim, M. O., &amp; Budi, I. (2019). Multi-label Hate Speech and Abusive Language Detection in Indonesian Twitter. <i>Proceedings of the Third Workshop on Abusive Language Online (ALW3)</i>, 46-57. Lisensi CC BY-NC-SA 4.0, hanya untuk pembelajaran non-komersial.</p>
+    <div class="fbar"><span>&copy; 2026 Ray Sinaga</span><span>Logistic Regression &middot; Linear SVM &middot; akurasi uji 83,4% dan 91,6%</span></div>
   </div>
 </footer>
 
